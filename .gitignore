@@ -1,0 +1,29 @@
+# Auth & personal data
+cookies.json
+cookies_full.json
+.browser_data/
+
+# Captured traffic (contains personal worksIds/URLs)
+captured_traffic.json
+generation_traffic.json
+
+# Test files
+test_image.png
+test_output/
+output/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# Claude Code project config (personal)
+.claude/
+.mcp.json
+
+# OS
+.DS_Store
+Thumbs.db
