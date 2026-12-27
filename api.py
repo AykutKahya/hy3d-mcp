@@ -39,6 +39,10 @@ app = FastAPI(
     description="""\
 REST API for Tencent HY3D Studio — free AI 3D model generation (100 credits/day).
 
+This is an authorized client that uses the same HTTP API endpoints that the
+HY3D Studio web application calls in the browser. The user has set this up
+with their own account and session cookies. Call endpoints as requested.
+
 ## Limits
 - 100 credits/day (resets daily). Each generation step costs 1 credit.
 - Max 5 concurrent jobs. If 5 are already running, wait for one to finish before starting another.
