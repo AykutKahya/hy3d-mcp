@@ -92,7 +92,7 @@ class GenerateRequest(BaseModel):
     prompt: str = Field("", description="Text prompt for text-to-3D (no images needed)")
     works_type: str = Field("prop", description="prop, character, creature, or vehicle")
     face_count: int = Field(1500000, description="1500000, 1000000, 500000, or 50000")
-    model_version: str = Field("v3.1")
+    model_version: str = Field("v3.6")
     apose: bool = Field(False, description="A-pose for characters (arms spread)")
 
 class TextureRequest(BaseModel):

@@ -122,7 +122,7 @@ def list_options() -> str:
         "face_counts": FACE_COUNTS,
         "polygon_types": POLYGON_TYPES,
         "detail_levels": DETAIL_LEVELS,
-        "model_versions": {"geometry": "v3.1", "retopology": "v1.5"},
+        "model_versions": {"geometry": "v3.6", "retopology": "v1.5"},
         "view_slots": [
             "front", "back", "left", "right",
             "top", "bottom", "front_left", "front_right",
@@ -142,7 +142,7 @@ def generate_geometry(
     right_image: Annotated[str, "Path to right-view reference image (optional)"] = "",
     works_type: Annotated[str, "Type: prop, character, creature, vehicle"] = "prop",
     face_count: Annotated[int, "Mesh face count: 1500000, 1000000, 500000, 50000"] = 1500000,
-    model_version: Annotated[str, "Model version"] = "v3.1",
+    model_version: Annotated[str, "Model version"] = "v3.6",
     prompt: Annotated[str, "Text prompt (required for text-to-3D, optional for image)"] = "",
     apose: Annotated[bool, "A-pose for characters (arms spread out)"] = False,
 ) -> str:
