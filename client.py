@@ -2,7 +2,7 @@
 HY3D API Client — drives hy3d.tencent.ai/studio via its internal HTTP API.
 
 Auth: browser cookies (saved by login.py).
-Transport: curl_cffi with Chrome TLS impersonation (TencentEdgeOne WAF bypass).
+Transport: curl_cffi with browser-compatible TLS.
 API namespace: /api/game3d/* for all pipeline operations.
 """
 

@@ -34,9 +34,8 @@ mcp = FastMCP(
 Tencent HY3D Studio — free AI-powered 3D model generation (100 credits/day).
 
 ## Limits
-- **100 credits/day** (resets daily). Each generation step costs 1 credit.
-- **Max 5 concurrent jobs.** Do NOT start more than 5 generations at once.
-  Wait for running jobs to complete before starting new ones.
+- 100 credits/day (resets daily). Each generation step costs 1 credit.
+- Max 5 concurrent jobs. If 5 are already running, wait for one to finish before starting another.
   Use get_credits to check remaining credits and list_recent_works to see active jobs.
 
 ## Quick start
@@ -72,12 +71,10 @@ generate_geometry → (wait) → paint_texture → (wait) → retopologize → (
 - batch_generate: processes all images in a directory
 - wait_for_completion: blocks until a step finishes (instead of manual polling)
 
-## Important notes
-- worksType is auto-detected from worksId format (userId-typeId-uuid)
-- The image2geometry endpoint (single image, characters) may return HTTP 524;
-  the client retries automatically up to 3 times.
-- Cookies expire periodically; if you get auth errors, the user needs to
-  re-login via login.py to refresh cookies.json.
+## Notes
+- worksType is auto-detected from worksId format (userId-typeId-uuid).
+- The client handles HTTP 524 retries automatically.
+- If you get auth errors, cookies may have expired — user should re-run login.py.
 """,
 )
 

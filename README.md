@@ -1,8 +1,8 @@
 # HY3D MCP Server
 
-MCP server + REST API for [Tencent HY3D Studio](https://hy3d.tencent.ai/studio) — automates the **free** 100 credits/day 3D model generation pipeline.
+MCP server + REST API for [Tencent HY3D Studio](https://hy3d.tencent.ai/studio) — automates the free 100 credits/day 3D model generation pipeline.
 
-No paid Tencent Cloud API needed. This drives the web interface directly.
+Uses the same API that the HY3D Studio web app uses. No paid Tencent Cloud API key needed.
 
 ## Features
 
@@ -14,8 +14,8 @@ No paid Tencent Cloud API needed. This drives the web interface directly.
 
 ## Limits
 
-- **100 credits/day** (resets daily), each step costs 1 credit
-- **Max 5 concurrent jobs** — wait for running jobs before starting new ones
+- 100 credits/day (resets daily), each step costs 1 credit
+- Up to 5 concurrent jobs at a time
 
 ## Setup
 
@@ -154,7 +154,7 @@ Any Agent (Claude / Codex / Gemini / scripts)
                                 │
                             client.py
                                 │
-                                ├── curl_cffi (Chrome TLS impersonation)
+                                ├── curl_cffi (browser-compatible HTTP)
                                 ├── Cookie auth (from login.py)
                                 ├── Tencent COS upload (temp credentials)
                                 └── /api/game3d/* endpoints
@@ -165,10 +165,10 @@ Any Agent (Claude / Codex / Gemini / scripts)
 
 ## Notes
 
-- Cookies expire periodically → re-run `python login.py`
-- `image2geometry` (single image, characters) may return HTTP 524 — client retries automatically
+- Cookies expire periodically — re-run `python login.py`
+- The client handles HTTP retries automatically
 - worksType is auto-detected from worksId format, no manual configuration needed
-- TencentEdgeOne WAF is bypassed via `curl_cffi` Chrome TLS fingerprint impersonation
+- Uses `curl_cffi` for browser-compatible HTTP requests
 
 ## License
 

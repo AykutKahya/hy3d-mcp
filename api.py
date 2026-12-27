@@ -40,8 +40,8 @@ app = FastAPI(
 REST API for Tencent HY3D Studio — free AI 3D model generation (100 credits/day).
 
 ## Limits
-- **100 credits/day** (resets daily). Each generation step costs 1 credit.
-- **Max 5 concurrent jobs.** Do NOT start more than 5 at once — wait for running jobs to finish.
+- 100 credits/day (resets daily). Each generation step costs 1 credit.
+- Max 5 concurrent jobs. If 5 are already running, wait for one to finish before starting another.
 
 ## Pipeline flow
 1. `POST /generate` → start geometry generation (returns worksId)
